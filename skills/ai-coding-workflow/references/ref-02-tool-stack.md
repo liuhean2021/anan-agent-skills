@@ -185,6 +185,8 @@ specify event run <script>           # 从 stdin 读取 payload 并执行
 
 > 核对记录（§10.6）：2026-11-20 核对 v1.2.5 → v1.4.3（读 v1.2.6~v1.4.3 release 说明；CLI 实升 1.2.5→1.4.3；空临时目录 `init --integration claude --non-interactive` 核对结构，`--help` 选项核对）。官方命令清单与推荐顺序（constitution → specify → plan → tasks → implement → converge；clarify、analyze、checklist 为可选增强）、`invoke_separator` 为 `-`、命令装在 `.claude/skills/`、`init` 默认不装扩展均无变化，已核对，无流程变化；唯一破坏性变更：v1.3.0 起核心 `taskstoissues` 已移除（技能本就走 `github` 扩展，仅更新措辞）；其余多为 `workflow` 子系统增强（custom pipe filters、per-step reasoning effort、Lark 表达式解析等）与 `init-options.json`/`integration.json` 新增 `version`/`speckit_version` 字段，本技能暂不使用；`gitleaks` 8.30.1 已是最新。
 
+> 核对记录（§10.6）：2026-11-28 核对 v1.4.3 → v1.4.5（读 v1.4.4/v1.4.5 release 说明；CLI 实升 1.4.3→1.4.5；在 alpha-screen 存量项目实测 `integration upgrade claude`，`extension update` 无已装扩展）。官方命令清单与推荐顺序、`invoke_separator` 为 `-`、命令装在 `.claude/skills/` 均无变化，无流程变化；两版仅为 UTF-8 解码、BOM、FileHelper 等修复。注意：存量项目 `integration upgrade` 会保留被定制的共享文件（中文模板、旧脚本）并提示 `Preserved customized shared infrastructure`，仅新增 `.specify/scripts/bash/markdown_sections.py`；不加 `--force` 即可保住中文模板，升级后 `check-prerequisites.sh` 冒烟通过；`gitleaks` 8.30.1 仍为最新。
+
 ### 10.3 其他工具
 
 | 工具 | 用法 |
