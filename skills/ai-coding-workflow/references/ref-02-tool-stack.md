@@ -175,7 +175,7 @@ specify event run <script>           # 从 stdin 读取 payload 并执行
 
 > spec-kit 升级分两层（以官方 `docs/upgrade.md` 为准）：先用 `specify self upgrade --tag <最新版本>` 升级 CLI（最新版本用 `gh api repos/github/spec-kit/releases/latest --jq .tag_name` 获取）；再在项目内执行 `specify integration upgrade <agent-key>` 刷新集成文件（按安装清单检测本地改动，有改动会停下，`--force` 才覆盖；不改 `.specify/memory/constitution.md`），然后 `specify extension update` 更新已装扩展。Codex skills 模式加 `--integration-options="--skills"`。CLI 始终升级到最新稳定版。
 >
-> 实测补充（v1.2.0）：`specify integration status` 可查看已装集成与被改动或缺失的受管文件；`specify extension update` 没有 `--yes` 选项，检测到更新后会交互询问 `[y/N]`，代理在非交互环境须用 `echo y | specify extension update` 或让用户确认；该命令要从 `raw.githubusercontent.com` 取扩展目录，代理或网络不通时会报 `Failed to fetch any extension catalog`，换网络或节点重试即可（不影响 CLI 与集成升级）。
+> 实测补充（v1.2.0）：`specify integration status` 可查看已装集成与被改动或缺失的受管文件；`specify extension update` 没有 `--yes` 选项，检测到更新后会交互询问 `[y/N]`，代理不得自动确认（不要用管道喂 `y`），须先把待更新的扩展与版本告知用户，由用户确认后再执行（或由用户自行在终端运行）；该命令要从 `raw.githubusercontent.com` 取扩展目录，代理或网络不通时会报 `Failed to fetch any extension catalog`，换网络或节点重试即可（不影响 CLI 与集成升级）。
 >
 > 核对记录（§10.6）：2026-10-15 核对 v1.1.3 → v1.2.0，官方命令清单与推荐顺序（constitution → specify → plan → tasks → implement → converge；clarify、analyze、checklist 为可选增强）、`invoke_separator` 为 `-`、`init` 默认不安装扩展、`/speckit-taskstoissues` 仍为已弃用的核心命令，均与本技能一致，无需改动流程；`init-options.json` 新增 `allow_symlinks` 字段。
 >
