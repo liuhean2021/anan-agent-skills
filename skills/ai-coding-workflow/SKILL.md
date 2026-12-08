@@ -15,7 +15,7 @@ description: 当用户需要统一的 AI 编程工作流时使用，涵盖新项
 > | `references/ref-06-branch-parallel.md` | §8 分支策略（主干开发、PR合并规则）+ §9 并行开发（Git Worktree + 主代理原生并行能力选型） |
 > | `references/ref-07-advanced-practices.md` | §12 进阶实践（P1 测试分层/依赖安全/DORA/Hooks；P2 AI信任边界/环境策略/合规审查/成本管理） |
 > | `references/ref-08-verification-gate.md` | §13 验证铁律 + 阶段顺序纪律（本技能内置横切纪律层、Iron Law、Gate Function） |
-> | `references/ref-09-experience-quality.md` | §14 经验质量判定（三镜头 + 九类垃圾排除 + 写入前检查），`memory/patterns.md` 写入前必读 |
+> | `references/ref-09-experience-quality.md` | §14 经验质量判定（三镜头 + 九类垃圾排除 + 写入前检查 + 重复踩坑升级），`memory/patterns.md` 写入前必读 |
 
 # AI Coding 工作流
 
@@ -133,7 +133,7 @@ Phase 10 复盘
 默认先做结构化访谈式规划梳理问题空间，再做结构化产品方向评审，确认 MVP 边界。若新项目方向已被合同、上级决策、既有 PRD、客户需求等外部约束锁定，则可走 **Phase 1 简版**：跳过访谈式规划，直接做结构化产品方向评审，并在 `ceo-review.md` 中写明“方向已锁定的依据”与“本次不再讨论的范围”。将结论写入 `specs/<feature-id>/ceo-review.md`。
 
 **A2 需求规格**
-执行 spec-kit 规格链路：specify → clarify。先生成初稿 → **重复澄清** 直到规格无歧义 → 锁定 `spec.md`（需求质量 checklist 按官方顺序放在 plan 之后，见 A3）。
+动手前 MUST 先大白话复述目标、问题与范围并获用户确认（`ref-03 § Phase 2` 第 0 步；bug fix 同理见 Phase 5B）。执行 spec-kit 规格链路：specify → clarify。先生成初稿 → **重复澄清** 直到规格无歧义 → 锁定 `spec.md`（需求质量 checklist 按官方顺序放在 plan 之后，见 A3）。
 IF 任何 UI 可见变更（非纯逻辑/API 变更），THEN 视为涉及前端交互需求。
 IF 涉及前端 UI/UX 且项目级 `DESIGN.md` 不存在，THEN 生成 `DESIGN.md`，遵循 Google Stitch DESIGN.md 基础格式；本工作流追加以下章节要求：`Responsive Behavior`/`Iteration Guide`。完成后 SHOULD 运行 `npx @google/design.md lint DESIGN.md` 验证格式。IF 存在，THEN 直接引用。为当前 feature 生成 `specs/<feature-id>/design-system-context.md`（MAY 降级为 `interaction-design.md` 中的 Design System Context 章节；若仅引用 ≤5 个 token，SHOULD 直接在 `interaction-design.md` 中列出 token 引用表）。
 涉及前端交互需求时，本阶段 MUST 产出 `interaction-design.md`，按设计基线分级 gate（L1/L2/L3）填写对应章节。若存在可视化设计稿，按以下标准操作流处理：
@@ -197,13 +197,14 @@ Phase 9：发布（按 Phase 9 发布链路执行）
 **C2 Bug Fix**：以修复缺陷为目的时，走 **Phase 5B 简化流**，而不是复用完整 Phase 5 定义。适用于单文件或多文件修复，但不适用于新增需求或扩 scope。
 
 ```
+⓪ 先用大白话复述缺陷现象、预期行为与修复范围，用户确认后再动手
 ① 先写失败/复现测试（固化问题，防止回归）
 ② 定位并修复
 ③ 用专注审查视角的子任务完成代码审查（仅审改动范围）；agent 能力不可用时改为人工审查或 CI 校验
 ④ 按 ref-08 Gate Function 确认测试通过（附 fresh 命令输出）
 ⑤ 用专注功能验证的子任务完成 QA（feature branch 默认 diff-aware；需要冒烟测试或回归测试时显式说明测试范围）；agent 能力不可用时改为人工或 CI 验证
 ⑥ 走标准 git/PR 发布流程；agent 能力不可用时走宿主常规发布流程
-⑦ 踩坑追加写入 memory/issues.md
+⑦ 踩坑追加写入 memory/issues.md（同类问题第 3 次出现时升级为固定检查项，见 ref-09 § 14.7）
 ```
 
 ---

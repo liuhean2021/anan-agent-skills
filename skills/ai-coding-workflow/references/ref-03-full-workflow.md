@@ -361,6 +361,7 @@ IF 本次决策涉及技术选型、依赖版本、运行环境等基线锁定�
 IF 方向尚未确认、MVP 边界仍在摇摆、存在"先做哪个版本"争议，THEN 代理 MUST 返回 Phase 1，而不是直接写 `spec.md`。
 
 **必做动作**：
+0. **复述确认**：执行 `/speckit-specify` 前，代理 MUST 先用最简单的大白话复述「我理解的目标、要解决的问题、本次不做的范围」，等用户明确确认后再生成 `spec.md`；用户纠正则重新复述，直到确认。需求描述本身含糊时，SHOULD 一次只问一个问题，并先列出「该领域专家会追问、而用户可能没想到的事项与专业术语」供用户选择。MUST NOT 把复述当作 `clarify` 的替代——复述校验「听没听懂」，`clarify` 闭环「规格歧义」
 1. 以 `ceo-review.md` 结论为输入执行 `/speckit-specify "<功能描述>"`，生成 `spec.md` 初稿
 2. 执行 `/speckit-clarify`，澄清模糊点，结果**追加**写入 `spec.md`（不覆盖已有内容）
 3. IF 仍有模糊点，THEN **重复执行** `/speckit-clarify`，直到规格无歧义为止
@@ -855,6 +856,7 @@ IF 功能涉及 UI 组件、服务状态、任务生命周期、CLI 执行或多
 **进入条件**：WHEN 任务目标是修复既有缺陷，而不是新增需求、扩 scope 或重做方案。
 
 **必做动作**：
+0. **复述确认**：动手前，代理 MUST 用大白话复述「我理解的缺陷现象、预期行为、修复范围」，等用户确认后再写复现测试；复述有误则纠正后重述
 1. 先写复现测试，固化问题与回归边界
 2. 定位并修复（可选载体：已安装 `bug` 扩展时，用 `/speckit-bug-assess` 评估并产出 `.specify/bugs/<slug>/assessment.md`，`/speckit-bug-fix` 实施并记录 `fix.md`，`/speckit-bug-test` 验证并记录 `test.md`；使用该扩展时，`/speckit-bug-assess` 之后 MUST 先经人工评审评估结论，再执行 `/speckit-bug-fix`（对应官方 bugfix 工作流的 review-assessment 关卡），复现测试仍先于 fix 落地；其“本地检查/验证报告”不替代第 5 步的 Gate Function）
 3. 由专注审查视角的子任务完成代码审查（仅审改动范围）
@@ -883,7 +885,7 @@ IF 功能涉及 UI 组件、服务状态、任务生命周期、CLI 执行或多
 3. IF 存在 `[P]` 并行任务，THEN MAY 用主代理原生 subagent 能力分工实施
 4. 并行分工时，MUST 先明确每个 agent 的文件所有权、输入上下文和验收条件；MUST NOT 让多个 agent 同时改同一文件
 5. 每完成一个原子任务，MUST 立即执行 `/commit-message` 生成提交信息，等待确认后再提交；MUST NOT 直接调用 `git commit` 绕过该步骤；提交信息格式以 `/commit-message` 技能定义为准，默认使用中文，除非用户明确要求英文
-6. IF 遇到问题/踩坑，THEN MUST 将内容追加写入 `memory/issues.md`
+6. IF 遇到问题/踩坑，THEN MUST 将内容追加写入 `memory/issues.md`；写入前先在 `issues.md` 检索同类条目，IF 同类问题已出现过，THEN 按 `ref-09 § 14.7` 升级为固定检查项
 6a. **偏差日志（推荐）**：SHOULD 在 Phase 6 开始时建立临时 `DEVIATIONS.md`，记录实施过程中与 `plan.md`/`tasks.md` 不一致的发现、临时决策、计划外上下文和意外变更。这不是正式文档，而是过程中的即兴记录，用来防止实施到一半偏离方向而不自知。Phase 6 退出时将其中有价值的内容归入 `memory/issues.md` 或 `memory/decisions.md`，然后删除 `DEVIATIONS.md`。
 7. IF 发现规格有误，THEN MUST 返回 Phase 2 正式修改，重走 Phase 3，MUST NOT 绕过
 8. IF 涉及前端交互需求，THEN 页面实现、组件开发与视觉还原 MUST 同时以 `spec.md`、`interaction-design.md`、`design-system-context.md`（或 `interaction-design.md` 中的 Design System Context 章节）、`plan.md`、`tasks.md` 为输入，按「前端交互需求附加规则」执行，MUST NOT 临场发挥、绕过设计基线，或在 Phase 6 新建/补写前端设计文档

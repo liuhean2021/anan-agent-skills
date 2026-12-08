@@ -51,6 +51,7 @@
 - [ ] 按 Section 1.1 判断任务规模，确定起始 Phase；**禁止无产出物跳阶段**（`ref-08 § 13.2`）
 - [ ] IF 方向未定、MVP 边界未定、或影响重大：先做结构化访谈式规划，再做结构化产品方向评审，将结论写入 `specs/<feature-id>/ceo-review.md`
 - [ ] IF 涉及陌生库、新版本 SDK、或近期变化的工具行为：先查官方文档，再进入规格/方案动作
+- [ ] 动手前（Phase 2 / Phase 5B 起点）已用大白话复述目标、问题与范围，并获用户确认
 - [ ] IF 方向已定且需求明确：执行 `/speckit-specify` + `/speckit-clarify`，锁定规格（变更须回 Phase 2 正式修改）
 - [ ] `spec.md`、`plan.md` 等文档满足"中文为主、英文为辅"原则：大量英文名词已追加中文标注，未标注的 MUST 返回补充
 - [ ] `spec.md`、`plan.md`、`tasks.md` 与 `checklists/*.md` 的章节标题、标签均为中文（可用「中文（English）」形式保留流程依赖的术语）；若出现英文标题，说明中文模板覆盖缺失或失效，MUST 先回 Phase 0 补齐再继续
@@ -83,7 +84,7 @@
 - [ ] TDD：先写失败测试，再写实现
 - [ ] IF 需要专业判断或并行执行：先在 `plan.md`/`arch-review.md` 中明确判断结论；并行分工时，明确文件所有权、输入上下文与验收条件
 - [ ] 每完成一个原子任务，执行 `/commit-message` 生成提交信息，确认后再提交；MUST NOT 直接调用 `git commit`；提交信息格式以该技能定义为准，默认使用中文，除非用户明确要求英文
-- [ ] 踩坑立即追加写入 `memory/issues.md`
+- [ ] 踩坑立即追加写入 `memory/issues.md`；同类问题第 3 次出现（或同一纠正给出两次）时升级为固定检查项（`ref-09 § 14.7`）
 - [ ] 架构决策立即追加写入 `memory/decisions.md`
 - [ ] IF 发现规格有误：返回 Phase 2 正式修改，MUST NOT 绕过
 - [ ] IF 涉及前端交互需求：页面实现从 Phase 6 开始，输入 MUST 来自 `spec.md`、`interaction-design.md`（含「设计引用」章节中的设计基线）、`design-system-context.md`（或 `interaction-design.md` 中的 Design System Context 章节）、`plan.md`、`tasks.md`；MUST NOT 在实施阶段新建或补写前端设计文档；MUST 将 `DESIGN.md` 中的 design tokens 映射为 CSS 变量或 Tailwind 配置，MUST NOT 在组件中硬编码颜色/字体/间距值

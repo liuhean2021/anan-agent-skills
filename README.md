@@ -11,6 +11,7 @@
 | [baidu-web-search](skills/baidu-web-search/SKILL.md) | 使用百度千帆 API 进行全网实时搜索 |
 | [commit-message](skills/commit-message/SKILL.md) | 根据 git diff 生成规范的 commit message |
 | [oss-upload-online-access](skills/oss-upload-online-access/SKILL.md) | 上传文件到阿里云 OSS / 腾讯云 COS 并返回公网链接 |
+| [restate-before-act](skills/restate-before-act/SKILL.md) | 动手前先用大白话复述目标与要解决的问题，等用户确认后再执行，减少方向跑偏与返工 |
 | [pre-commit-review](skills/pre-commit-review/SKILL.md) | 提交前代码审查，每次新建零上下文子 agent 独立审查，输出修改总结与结构化审查结论 |
 | [browser-compatibility](skills/browser-compatibility/SKILL.md) | 通用前端浏览器兼容与屏幕适配（PC + H5，重点支持 Vite / webpack × Vue / React）：语法兼容覆盖率最大化、检查构建产物白屏风险、各尺寸含异形屏与折叠屏一致显示、给出兼容与适配架构方案建议与工程骨架、输出修复方案（修复须经用户确认）、产出兼容声明 |
 | [excel-to-pdf](skills/excel-to-pdf/SKILL.md) | macOS 用本机 Microsoft Excel 把 xlsx 转成排版正确的 PDF（自动铺满页宽、分页不切断合并单元格） |
