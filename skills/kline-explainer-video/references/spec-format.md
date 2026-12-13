@@ -46,8 +46,8 @@
 ## covers
 
 `title{main,sub}`、`tags[]`、`chart{from,to,entry_date,entry_price,stop_price}`、
-`disclaimer_h/_v`、`collection{line1,line2,subtitle,tags,chart,disclaimer}`。
-`cover.py` 输出 4:3 横封面、3:4 竖封面、1080×1080 合集封面到 `out/`。
+`disclaimer_h/_v`。
+`cover.py` 输出 4:3 横封面、3:4 竖封面到 `out/`。合集封面固定，直接用 `assets/collection_cover_1080x1080.png`，不随视频重新生成。
 
 ## 可用指标序列（`scripts/indicators.py`，已和通达信核对）
 

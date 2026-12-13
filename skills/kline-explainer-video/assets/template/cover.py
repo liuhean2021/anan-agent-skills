@@ -1,7 +1,6 @@
-"""封面生成器（配置驱动）：读 video.json 的 covers 段，输出三张封面到 out/。
+"""封面生成器（配置驱动）：读 video.json 的 covers 段，输出横、竖两张封面到 out/（合集封面固定，见 assets/collection_cover_1080x1080.png，不在此生成）。
   out/cover_horizontal_4x3.png   横封面 1600x1200
   out/cover_vertical_3x4.png     竖封面 1080x1440
-  out/collection_cover_1080x1080.png   合集封面（≤5MB）
 用法（工作目录里，需 indicators.py 同目录）：python3 cover.py
 covers 字段格式见 video.example.json；不需要的封面把对应字段删掉即可。
 """
@@ -103,24 +102,9 @@ def vertical():
     return img
 
 
-def collection():
-    c = CV['collection']; w = h = 1080; img, d = base(w, h)
-    text(d, (70, 70), c['line1'], 200, COL['txt'], bold=True)
-    text(d, (70, 270), c['line2'], 200, COL['acc'], bold=True)
-    text(d, (76, 520), c['subtitle'], 56, COL['sub'])
-    candles(d, (50, 620, w - 50, 930), c['chart'])
-    x = 60
-    for t in c['tags']:
-        b = chip(d, (x, 950), t['text'], 38, COL[t['color']], tag_fg(t['color'])); x = b[2] + 18
-    text(d, (w / 2, 1030), c['disclaimer'], 26, COL['sub'], 'ma')
-    return img
-
-
 if __name__ == '__main__':
     os.makedirs(f'{BASE}/out', exist_ok=True)
     if 'chart' in CV and 'title' in CV:
         horizontal().save(f'{BASE}/out/cover_horizontal_4x3.png')
         vertical().save(f'{BASE}/out/cover_vertical_3x4.png')
-    if 'collection' in CV:
-        collection().save(f'{BASE}/out/collection_cover_1080x1080.png')
     print('ok')

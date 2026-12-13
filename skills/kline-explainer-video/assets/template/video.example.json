@@ -635,30 +635,6 @@
    "stop_price": 30.29
   },
   "disclaimer_h": "历史案例 · 仅供教学 · 不构成投资建议 · 投资有风险",
-  "disclaimer_v": "历史案例 · 仅供教学 · 不构成投资建议",
-  "collection": {
-   "line1": "金融",
-   "line2": "技术分析",
-   "subtitle": "从看懂 K 线到交易系统",
-   "tags": [
-    {
-     "text": "趋势",
-     "color": "blue"
-    },
-    {
-     "text": "指标",
-     "color": "acc"
-    },
-    {
-     "text": "交易系统",
-     "color": "up"
-    }
-   ],
-   "chart": {
-    "from": "20260421",
-    "to": "20260710"
-   },
-   "disclaimer": "系列教学 · 不构成投资建议"
-  }
+  "disclaimer_v": "历史案例 · 仅供教学 · 不构成投资建议"
  }
 }
