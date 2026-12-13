@@ -1,0 +1,664 @@
+{
+ "stock": {
+  "name": "科伦药业",
+  "code": "002422"
+ },
+ "disclaimer": "历史行情 · 仅供教学，不构成投资建议",
+ "data": {
+  "daily": "data/daily_raw.json",
+  "weekly": "data/weekly_raw.json"
+ },
+ "gap": 0.5,
+ "output": "triple_screen.mp4",
+ "segments": [
+  {
+   "key": "s1",
+   "text": "只看一个周期，很容易被假信号骗。日线突破买进去，转头就跌。",
+   "extra": 0.3,
+   "fade": true,
+   "scene": {
+    "type": "schematic",
+    "title": "三重滤网交易系统 · 新手入门",
+    "tag": "示意图",
+    "candles": [
+     [
+      100,
+      101,
+      102,
+      99.5
+     ],
+     [
+      101,
+      100,
+      102,
+      99
+     ],
+     [
+      100,
+      101.5,
+      102,
+      99.5
+     ],
+     [
+      101.5,
+      100.5,
+      102.5,
+      100
+     ],
+     [
+      100.5,
+      102,
+      103,
+      100
+     ],
+     [
+      102,
+      101,
+      103,
+      100.5
+     ],
+     [
+      101,
+      102.5,
+      103.5,
+      100.5
+     ],
+     [
+      102.5,
+      101.5,
+      103.5,
+      101
+     ],
+     [
+      101.5,
+      103,
+      104,
+      101
+     ],
+     [
+      103,
+      102,
+      104,
+      101.5
+     ],
+     [
+      102,
+      103.5,
+      104,
+      101.5
+     ],
+     [
+      103.5,
+      102.5,
+      104,
+      102
+     ],
+     [
+      102.5,
+      103.5,
+      104,
+      102
+     ],
+     [
+      103.5,
+      106.5,
+      107,
+      103.3
+     ],
+     [
+      106.5,
+      105.2,
+      107,
+      104.5
+     ],
+     [
+      105.2,
+      103.5,
+      105.5,
+      103
+     ],
+     [
+      103.5,
+      101.5,
+      104,
+      101
+     ],
+     [
+      101.5,
+      100,
+      102,
+      99.5
+     ],
+     [
+      100,
+      98.5,
+      100.5,
+      98
+     ],
+     [
+      98.5,
+      96.8,
+      99,
+      96.5
+     ],
+     [
+      96.8,
+      95.5,
+      97,
+      95
+     ]
+    ],
+    "ylim": [
+     93,
+     109
+    ],
+    "reveal_sec": 4.4,
+    "hlines": [
+     {
+      "price": 104,
+      "label": "前高 · 阻力",
+      "color": "acc"
+     }
+    ],
+    "callouts": [
+     {
+      "bar": 13,
+      "price": 106.8,
+      "tx": -14,
+      "dx": -360,
+      "dy": -109,
+      "text": "日线突破 · 追进去",
+      "appear": 14,
+      "color": "acc",
+      "fg": "dark",
+      "size": 32,
+      "arrow": true
+     },
+     {
+      "bar": 0,
+      "price": 96.5,
+      "dx": 259,
+      "dy": 0,
+      "text": "假信号 · 转头就跌",
+      "appear": 19,
+      "color": "red",
+      "fg": "white",
+      "size": 38,
+      "arrow": false
+     }
+    ],
+    "side": [
+     {
+      "text": "只看一个周期",
+      "pos": [
+       1560,
+       190
+      ],
+      "size": 40,
+      "bold": true
+     },
+     {
+      "text": "容易被",
+      "pos": [
+       1560,
+       250
+      ],
+      "size": 36,
+      "color": "sub"
+     },
+     {
+      "text": "假信号骗",
+      "pos": [
+       1560,
+       300
+      ],
+      "size": 52,
+      "color": [
+       255,
+       100,
+       100
+      ],
+      "bold": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "s2a",
+   "text": "三重滤网的核心就一句话：大周期定方向，小周期找时机。",
+   "fade": true,
+   "scene": {
+    "type": "cards",
+    "title": "大周期定方向，小周期找时机",
+    "cards": [
+     {
+      "num": "1",
+      "title": "第一重 · 周线",
+      "desc": "定方向：涨势才关注多头信号",
+      "color": "blue",
+      "icon": "up"
+     },
+     {
+      "num": "2",
+      "title": "第二重 · 日线",
+      "desc": "等回调：涨势里的短期超卖",
+      "color": "acc",
+      "icon": "pullback"
+     },
+     {
+      "num": "3",
+      "title": "第三重 · 突破",
+      "desc": "等信号：站上前一天最高点",
+      "color": "up",
+      "icon": "breakout"
+     }
+    ],
+    "show": 0
+   }
+  },
+  {
+   "key": "s2b",
+   "text": "第一重看周线，只回答一个问题：现在是涨势还是跌势？涨势才关注多头信号。",
+   "scene": {
+    "extends": "s2a",
+    "show": 1
+   }
+  },
+  {
+   "key": "s2c",
+   "text": "第二重看日线，在涨势里等一次回调，也就是价格短期超卖。",
+   "scene": {
+    "extends": "s2a",
+    "show": 2
+   }
+  },
+  {
+   "key": "s2d",
+   "text": "第三重看突破，价格重新站上前一天的最高点，才算信号触发。",
+   "scene": {
+    "extends": "s2a",
+    "show": 3
+   }
+  },
+  {
+   "key": "s3a",
+   "text": "先看科伦药业的周线。今年三月，MACD 柱状线由绿转红，之后红柱一直保持，大趋势向上，允许做多。",
+   "fade": true,
+   "scene": {
+    "type": "chart",
+    "tf": "weekly",
+    "tag": "周线",
+    "window": {
+     "from": "20251107",
+     "to": "20260515",
+     "pad_right": 2,
+     "y_margin": 1
+    },
+    "reveal": {
+     "start_date": "20260227",
+     "end_date": "20260515",
+     "delay": 0.6,
+     "span": 0.62
+    },
+    "panel": "macd",
+    "annotations": [
+     {
+      "type": "band",
+      "from": "20260306",
+      "to": "20260515",
+      "color": "up",
+      "panel_alpha": 55,
+      "price_alpha": 28,
+      "label": "3月初转红 → 红柱一直保持",
+      "label_color": "acc",
+      "label_at": "panel_top",
+      "at": "done"
+     },
+     {
+      "type": "badge",
+      "text": "大趋势向上 · 多头信号有效",
+      "color": "up",
+      "at": "done+0.7"
+     },
+     {
+      "type": "text",
+      "text": "5/15 当周柱 0.09，仍为红柱",
+      "color": "acc",
+      "at": "done+1.4"
+     }
+    ]
+   }
+  },
+  {
+   "key": "s3b",
+   "text": "切到日线。五月中旬股价回落，KD 跌到 20 以下，18 号最低 30.30。这是上升趋势里的一次超卖回调。",
+   "fade": true,
+   "scene": {
+    "type": "chart",
+    "tf": "daily",
+    "tag": "日线",
+    "window": {
+     "from": "20260421",
+     "to": "20260518",
+     "pad_right": 13,
+     "ymin": 29.2,
+     "ymax": 35.8
+    },
+    "reveal": {
+     "start_date": "20260430",
+     "end_date": "20260518",
+     "delay": 0.4,
+     "span": 0.6
+    },
+    "panel": {
+     "type": "kdj",
+     "guides": [
+      20,
+      50,
+      80
+     ],
+     "zones": [
+      [
+       0,
+       20
+      ]
+     ]
+    },
+    "annotations": [
+     {
+      "type": "band",
+      "from": "20260514",
+      "to": "20260518",
+      "color": "acc",
+      "box": true,
+      "panel_alpha": 50,
+      "label": "5/14–5/18  KD 跌破 20 · 超卖",
+      "at": "done",
+      "compact_hide": true
+     },
+     {
+      "type": "callout",
+      "date": "20260518",
+      "price": 30.3,
+      "text": "5/18 最低 30.30",
+      "color": "white",
+      "fg": "dark",
+      "anchor": "ra",
+      "dx_slots": -0.9,
+      "dy": -6,
+      "arrow_color": "white",
+      "at": "done+0.9",
+      "compact_hide": true
+     }
+    ]
+   }
+  },
+  {
+   "key": "s3c",
+   "text": "第二天，价格突破前一天的最高点 31.39，信号触发，这是教学里假设的买点。",
+   "scene": {
+    "extends": "s3b",
+    "settle_inherited": true,
+    "reveal": {
+     "start_date": "20260518",
+     "end_date": "20260519",
+     "span_sec": 0.3
+    },
+    "annotations+": [
+     {
+      "type": "hline",
+      "from": "20260518",
+      "to": "20260519",
+      "extend_slots": 6,
+      "price": 31.39,
+      "color": "blue",
+      "at": 0
+     },
+     {
+      "type": "callout",
+      "date": "20260519",
+      "price": 31.4,
+      "tx": 10,
+      "dx_slots": 1.8,
+      "dx": -10,
+      "dy": -86,
+      "text": "突破前一日最高 31.39 → 信号触发",
+      "color": "up",
+      "fg": "white",
+      "arrow_color": "up",
+      "at": 0.55,
+      "compact_hide": true
+     },
+     {
+      "type": "arrow",
+      "date": "20260519",
+      "price": 31.4,
+      "dir": "up",
+      "len": 36,
+      "only_compact": true,
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "key": "s3d",
+   "text": "止损放在回调最低点下方，大约三个半点的空间，跌破说明判断失效，教学里按规则退出。",
+   "scene": {
+    "extends": "s3c",
+    "settle_inherited": true,
+    "reveal": {
+     "end_date": "20260519"
+    },
+    "annotations+": [
+     {
+      "type": "zone",
+      "from": "20260519",
+      "slots": 12,
+      "price_hi": 31.4,
+      "price_lo": 30.29,
+      "color": "red",
+      "alpha": 55,
+      "at": 0
+     },
+     {
+      "type": "hline",
+      "from": "20260519",
+      "to_edge": true,
+      "dash": true,
+      "price": 30.29,
+      "color": "red",
+      "label": "假设止损位 30.29 · 约 -3.5%",
+      "at": 0
+     }
+    ]
+   }
+  },
+  {
+   "key": "s3e",
+   "text": "之后趋势延续，价格逐步抬升。",
+   "extra": 2.2,
+   "scene": {
+    "extends": "s3d",
+    "settle_inherited": true,
+    "compact": true,
+    "reveal": {
+     "start_date": "20260519",
+     "end_date": "20260710",
+     "delay": 0.8,
+     "end_before": 1.8
+    },
+    "zoom": {
+     "span": 1.4,
+     "to_date": "20260710",
+     "pad_right": 2,
+     "ymax": 54
+    }
+   }
+  },
+  {
+   "key": "s4",
+   "text": "如果周线是向下的，就先观望，不要硬做。投资有风险，入市需谨慎。这只是历史案例，不代表未来表现，不构成投资建议。",
+   "fade": true,
+   "scene": [
+    {
+     "until": 3.9,
+     "type": "schematic",
+     "title": "周线向下 · 不看多信号",
+     "tag": "示意图",
+     "candles": {
+      "gen": "down",
+      "n": 20
+     },
+     "ylim": [
+      66.43,
+      113.57
+     ],
+     "reveal_sec": 2.6,
+     "stamp": {
+      "text": "观望",
+      "delay": 2.0,
+      "pos": [
+       1560,
+       380
+      ],
+      "size": 90,
+      "color": "red",
+      "fg": "white"
+     }
+    },
+    {
+     "type": "page",
+     "box": {
+      "rect": [
+       240,
+       130,
+       1680,
+       840
+      ],
+      "border": "red"
+     },
+     "icon": "warning",
+     "items": [
+      {
+       "text": "风险提示",
+       "y": 300,
+       "size": 84,
+       "color": "acc",
+       "bold": true
+      },
+      {
+       "text": "投资有风险，入市需谨慎",
+       "y": 430,
+       "size": 66,
+       "bold": true
+      },
+      {
+       "text": "本片为历史案例：科伦药业（002422）",
+       "y": 540,
+       "size": 40,
+       "color": "sub"
+      },
+      {
+       "text": "行情区间 2026 年 3 月至 7 月 · 数据来源：通达信",
+       "y": 598,
+       "size": 36,
+       "color": "sub"
+      },
+      {
+       "text": "历史表现不代表未来 · 不构成任何投资建议",
+       "y": 690,
+       "size": 44,
+       "color": "redtxt",
+       "bold": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "key": "s5",
+   "text": "想继续学哪个指标，或者哪套交易系统？在评论区留言告诉我。",
+   "extra": 1.5,
+   "fade": true,
+   "scene": {
+    "type": "page",
+    "bg": "candles",
+    "items": [
+     {
+      "text": "你还想学什么？",
+      "y": 250,
+      "size": 110,
+      "bold": true
+     },
+     {
+      "text": "想继续学哪个指标，或者哪套交易系统？",
+      "y": 440,
+      "size": 52,
+      "color": "sub"
+     }
+    ],
+    "chip": {
+     "text": "评论区留言告诉我",
+     "y": 560,
+     "size": 64,
+     "color": "acc",
+     "fg": "dark"
+    }
+   }
+  }
+ ],
+ "covers": {
+  "title": {
+   "main": "三重滤网",
+   "sub": "100秒看懂交易系统"
+  },
+  "tags": [
+   {
+    "text": "周线定方向",
+    "color": "blue"
+   },
+   {
+    "text": "日线等回调",
+    "color": "acc"
+   },
+   {
+    "text": "突破才算信号",
+    "color": "up"
+   }
+  ],
+  "chart": {
+   "from": "20260421",
+   "to": "20260612",
+   "entry_date": "20260519",
+   "entry_price": 31.4,
+   "stop_price": 30.29
+  },
+  "disclaimer_h": "历史案例 · 仅供教学 · 不构成投资建议 · 投资有风险",
+  "disclaimer_v": "历史案例 · 仅供教学 · 不构成投资建议",
+  "collection": {
+   "line1": "金融",
+   "line2": "技术分析",
+   "subtitle": "从看懂 K 线到交易系统",
+   "tags": [
+    {
+     "text": "趋势",
+     "color": "blue"
+    },
+    {
+     "text": "指标",
+     "color": "acc"
+    },
+    {
+     "text": "交易系统",
+     "color": "up"
+    }
+   ],
+   "chart": {
+    "from": "20260421",
+    "to": "20260710"
+   },
+   "disclaimer": "系列教学 · 不构成投资建议"
+  }
+ }
+}

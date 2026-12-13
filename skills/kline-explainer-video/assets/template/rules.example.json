@@ -1,0 +1,7 @@
+{
+  "name": "三重滤网（做多，红柱保持版）",
+  "screen1": [ {"tf": "weekly", "series": "macd_hist", "op": ">", "value": 0} ],
+  "screen2": [ {"tf": "daily",  "series": "kdj_k",     "op": "<", "value": 20} ],
+  "trigger": {"window": 3, "buffer": 0.01},
+  "stop":    {"buffer": 0.01}
+}
