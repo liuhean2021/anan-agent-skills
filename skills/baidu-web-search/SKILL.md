@@ -4,7 +4,10 @@ description: Use Baidu Qianfan web search API for real-time web retrieval. Use w
 metadata:
   author: liuhean
   email: allsmy.com@gmail.com
-  openclaw: {"requires": {"env": ["BAIDU_API_KEY"]}, "primaryEnv": "BAIDU_API_KEY"}
+  openclaw:
+    requires:
+      env: BAIDU_API_KEY
+    primaryEnv: BAIDU_API_KEY
 ---
 
 # 百度网络搜索

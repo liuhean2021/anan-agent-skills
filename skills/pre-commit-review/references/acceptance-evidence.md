@@ -61,7 +61,7 @@
 
 ## 6. 验收包结构
 
-默认放项目 `docs/review/<需求标识>-acceptance/`；调用方指定了输出路径时，放在该文件所在目录的 `acceptance/`。该目录是否入库由项目自行决定；**交付给甲方时须随交付一并提供**（`docs/review/` 默认不入库，只在本机有效，不能当作交付物）。一个分支一个验收包，复审时在原包上更新。
+默认放项目 `docs/review/<需求标识>-acceptance/`，**该验收包目录默认不入库**：项目 `.gitignore` 缺少 `docs/review/*-acceptance/` 时，由主 agent 补加该行并告知开发者（只忽略验收包目录，不忽略审查文档 `docs/review/<需求标识>-review.md` 与 `docs/review/learnings.jsonl`）。调用方指定了输出路径时（如 `specs/<feature-id>/review-findings.md`），验收包放在该文件所在目录的 `acceptance/`，该目录不默认忽略。**交付给甲方时须随交付一并提供**（验收包目录默认不入库，只在本机有效，交付时单独导出打包，不能当作 git 交付物）。一个分支一个验收包，复审时在原包上更新。
 
 ```text
 <需求标识>-acceptance/

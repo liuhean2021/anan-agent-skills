@@ -51,7 +51,7 @@
 - [ ] 按 Section 1.1 判断任务规模，确定起始 Phase；**禁止无产出物跳阶段**（`ref-08 § 13.2`）
 - [ ] IF 方向未定、MVP 边界未定、或影响重大：先做结构化访谈式规划，再做结构化产品方向评审，将结论写入 `specs/<feature-id>/ceo-review.md`
 - [ ] IF 涉及陌生库、新版本 SDK、或近期变化的工具行为：先查官方文档，再进入规格/方案动作
-- [ ] 动手前（Phase 2 / Phase 5B 起点）已用大白话复述目标、问题与范围，并获用户确认
+- [ ] 动手前（Phase 2 / Phase 5B / Phase 5C 起点）已用大白话复述目标、问题与范围，并获用户确认
 - [ ] IF 方向已定且需求明确：执行 `/speckit-specify` + `/speckit-clarify`，锁定规格（变更须回 Phase 2 正式修改）
 - [ ] `spec.md`、`plan.md` 等文档满足"中文为主、英文为辅"原则：大量英文名词已追加中文标注，未标注的 MUST 返回补充
 - [ ] `spec.md`、`plan.md`、`tasks.md` 与 `checklists/*.md` 的章节标题、标签均为中文（可用「中文（English）」形式保留流程依赖的术语）；若出现英文标题，说明中文模板覆盖缺失或失效，MUST 先回 Phase 0 补齐再继续

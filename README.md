@@ -15,12 +15,12 @@
 | [pre-commit-review](skills/pre-commit-review/SKILL.md) | 提交前代码审查，每次新建零上下文子 agent 独立审查，输出修改总结与结构化审查结论；审查前先判定仓库公开或内部，公开仓库须通过信息安全、业务安全、合规审查才能通过；结论须有可核对证据，AI 能自动取证的自动取、取不到的列给开发者补，并产出面向甲方验收的需求→证据验收包 |
 | [browser-compatibility](skills/browser-compatibility/SKILL.md) | 通用前端浏览器兼容与屏幕适配（PC + H5，重点支持 Vite / webpack × Vue / React）：语法兼容覆盖率最大化、检查构建产物白屏风险、各尺寸含异形屏与折叠屏一致显示、给出兼容与适配架构方案建议与工程骨架、输出修复方案（修复须经用户确认）、产出兼容声明 |
 | [excel-to-pdf](skills/excel-to-pdf/SKILL.md) | macOS 用本机 Microsoft Excel 把 xlsx 转成排版正确的 PDF（自动铺满页宽、分页不切断合并单元格） |
-| [frontend-dev-workflow](skills/frontend-dev-workflow/SKILL.md) | 前端 AI Coding 工作流：接手项目、修改页面、新增页面，测试先行 + 视觉验证闭环 |
+| [frontend-dev-workflow](skills/frontend-dev-workflow/SKILL.md) | 前端 AI Coding 工作流：接手项目、修改页面、新增页面、修复缺陷（根因先行），测试先行 + 视觉验证闭环 |
 | [frontend-tech-stack](skills/frontend-tech-stack/SKILL.md) | 企业级 Vue 技术栈选型与依赖版本参考（默认框架 Vue 3）：PC（Vue 3 + TS + Vite + Element Plus）与 H5（Vant 4），默认单仓库，依赖固定精确稳定版本；monorepo 为可选模块；仅在明确询问技术栈选型时触发 |
 | [design-md-author](skills/design-md-author/SKILL.md) | 从零为新前端项目生成设计系统契约 DESIGN.md（SSOT）+ tokens.css + 防漂移校验脚本 |
 | [stock-quote-with-index](skills/stock-quote-with-index/SKILL.md) | 查询 A 股个股最新价并附带大盘指数（上证、深成指、创业板指、沪深300、科创50），含涨跌幅、成交额、涨跌家数与上次对比，可只给代码或什么都不给，默认沿用上次代码（存于技能目录下的 history.json（已 gitignore），各 Agent 共用同一份；首次使用无记录则提示提供个股代码）；依赖通达信 tdx-finance MCP |
 | [kline-explainer-video](skills/kline-explainer-video/SKILL.md) | 制作股票/期货技术分析讲解短视频：先审分镜脚本与旁白，再取通达信真实日线周线、自算指标核对案例段，JSON 配置驱动的 Pillow 引擎重绘带标注 K 线（内置 MACD/KDJ/RSI/BOLL 等指标，含历史信号扫描并如实列出失败信号），合成中文旁白与字幕输出 mp4，并产出封面（4:3、3:4，另附固定合集封面）与抖音发布文案；含合规要点（附 lint_spec.py 扫描禁用词、涨幅数字与案例日期）与踩坑记录；仅 macOS，依赖通达信 tdx-finance MCP、ffmpeg、Pillow |
-| [ai-coding-workflow](skills/ai-coding-workflow/SKILL.md) | 统一 AI Coding 工作流：Phase 0~10 / 5B 为主线，集成 spec-kit、gitleaks 等，评审/QA/发布等能力由 agent 原生完成；强制阶段顺序与完成前验证；支持工具与依赖升级（始终升级最新版，并核对官方工作流变化） |
+| [ai-coding-workflow](skills/ai-coding-workflow/SKILL.md) | 统一 AI Coding 工作流：Phase 0~10 / 5B / 5C 为主线，集成 spec-kit、gitleaks 等，评审/QA/发布等能力由 agent 原生完成；强制阶段顺序与完成前验证；支持工具与依赖升级（始终升级最新版，并核对官方工作流变化） |
 
 > `ai-coding-workflow` 与 `frontend-dev-workflow` 均为独立技能，可单独安装和使用；二者不互相依赖。若同一项目同时使用，只通过通用产物（如 `spec.md`、`interaction-design.md`、`plan.md`、`tasks.md`）协作。
 

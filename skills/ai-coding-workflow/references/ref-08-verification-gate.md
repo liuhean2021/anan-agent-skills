@@ -18,14 +18,14 @@
 
 ## Section 13.2 阶段顺序铁律（Phase Sequence）
 
-工作流 Phase 按 `ref-03-full-workflow.md` 文档书写顺序推进：`Phase 0 → 1 → 2 → … → 10`，或经场景路由进入 `Phase 5B`。
+工作流 Phase 按 `ref-03-full-workflow.md` 文档书写顺序推进：`Phase 0 → 1 → 2 → … → 10`，或经场景路由进入 `Phase 5B` / `Phase 5C`。
 
 **规则**：
 
 1. 收到开发任务后，MUST 先场景识别（`SKILL.md` § 场景识别），确定**起始 Phase**。
 2. 当前 Phase 的**退出条件**未全部满足前，MUST NOT 进入下一 Phase。
 3. MUST NOT 在无对应产出物的情况下跳阶段（例如无 `spec.md` 进入 Phase 6）。
-4. **唯一允许的捷径**来自 workflow 已有定义：Phase 5B（bug fix）、场景 C1/C2、场景 G（UI 快车道）等；MUST NOT 自创新捷径。
+4. **唯一允许的捷径**来自 workflow 已有定义：Phase 5B（bug fix）、Phase 5C（重构）、场景 C1/C2/C3、场景 G（UI 快车道）等；MUST NOT 自创新捷径。
 5. 用户要求「直接写代码」时，IF 仍走 ai-coding-workflow，THEN Agent MUST 说明缺失的前序 Phase/产出物，并按最小必要 Phase 补齐或明确记录已满足的跳过依据。
 
 ---
@@ -91,6 +91,7 @@ BEFORE 任何 success/completion 宣称：
 | **4** | `tasks.md` 就绪；禁止无任务列表进入 Phase 5/6 |
 | **5** | 失败测试已提交（红灯）；禁止无测试基线进入 Phase 6 |
 | **5B** | 步骤「确认测试通过」MUST 走 Gate Function（§ 13.3.2） |
+| **5C** | 改动前基线测试已 fresh 运行并记录；步骤「确认测试通过」MUST 走 Gate Function，并对比基线 |
 | **6** | 退出前 MUST freshly run 项目验证命令（测试/lint/build 等，见 AGENTS.md）；禁止无输出宣称「实施完成」 |
 | **7** | `review-findings.md` 已处理；禁止无审查记录宣称「审过了」 |
 | **8** | 正式 QA 完成；Iron Law 仍适用于 Phase 8 内的每条验收结论 |

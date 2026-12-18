@@ -8,7 +8,7 @@
 
 ### 5.1 阶段主线与工具介入原则
 
-- AI Coding Workflow 以 `Phase 0~10/5B` 为唯一主线；`spec-kit`、agent 自身承载的评审/QA/发布能力、`gitleaks`、`memory` 等都按阶段介入
+- AI Coding Workflow 以 `Phase 0~10 / 5B / 5C` 为唯一主线；`spec-kit`、agent 自身承载的评审/QA/发布能力、`gitleaks`、`memory` 等都按阶段介入
 - `spec-kit` 主要提供规格、方案、任务、分析、实施骨架
 - 方向评审、架构评审、审查、QA、发布、复盘、并行实施与多模型交叉复核均由 agent 自身或专门子任务承载，不依赖特定外部工具
 - 涉及陌生库、新版本 SDK 时先查官方文档，避免在方案或实施阶段产生 API 幻觉
@@ -837,7 +837,7 @@ IF 功能涉及 UI 组件、服务状态、任务生命周期、CLI 执行或多
 
 #### Phase 5：一致性分析 + 测试先行（TDD）
 
-**进入条件**：WHEN Phase 4 已完成，且小功能/新功能类改动开始实施前。bug fix 默认走 Phase 5B 简化流。
+**进入条件**：WHEN Phase 4 已完成，且小功能/新功能类改动开始实施前。bug fix 默认走 Phase 5B 简化流；行为不变的重构默认走 Phase 5C 简化流。
 
 **必做动作**：
 1. Claude 执行 `/speckit-analyze`，Codex 执行 `$speckit-analyze`，对 `spec.md`、`plan.md`、`tasks.md` 做只读一致性分析；涉及前端交互需求时按附加规则纳入 `interaction-design.md` 和 `design-system-context.md`（或 `interaction-design.md` 中的 Design System Context 章节）
@@ -858,6 +858,7 @@ IF 功能涉及 UI 组件、服务状态、任务生命周期、CLI 执行或多
 **必做动作**：
 0. **复述确认**：动手前，代理 MUST 用大白话复述「我理解的缺陷现象、预期行为、修复范围」，等用户确认后再写复现测试；复述有误则纠正后重述
 1. 先写复现测试，固化问题与回归边界
+1a. **根因先行**：复现测试红灯后、改任何生产代码前，代理 MUST 用不超过 3 行写明「根因是什么、依据是什么（日志、堆栈、复现测试或对照实验）」；写不出有依据的根因时，MUST 继续排查或向用户说明缺什么信息，MUST NOT 靠猜测改代码、MUST NOT 只压住症状（如吞异常、加空值兜底）让测试变绿。根因与症状不在同一处时，修复范围以根因为准，超出复述确认范围则先回到第 0 步重新确认
 2. 定位并修复（可选载体：已安装 `bug` 扩展时，用 `/speckit-bug-assess` 评估并产出 `.specify/bugs/<slug>/assessment.md`，`/speckit-bug-fix` 实施并记录 `fix.md`，`/speckit-bug-test` 验证并记录 `test.md`；使用该扩展时，`/speckit-bug-assess` 之后 MUST 先经人工评审评估结论，再执行 `/speckit-bug-fix`（对应官方 bugfix 工作流的 review-assessment 关卡），复现测试仍先于 fix 落地；其“本地检查/验证报告”不替代第 5 步的 Gate Function）
 3. 由专注审查视角的子任务完成代码审查（仅审改动范围）
 4. IF 涉及鉴权、支付、隐私、权限、密钥、数据边界等安全敏感改动，THEN 追加安全专项审查，并将结论写入 `specs/<feature-id>/review-findings.md`，修复后重审
@@ -871,6 +872,28 @@ IF 功能涉及 UI 组件、服务状态、任务生命周期、CLI 执行或多
 **退出条件**：缺陷已复现、已修复；步骤 5 MUST 经 `ref-08` Gate Function 验证并附 fresh 命令输出；审查与发布动作已完成。
 
 > 本简化流是 bug fix 特例，MUST NOT 视为完整 Phase 5/6 的等价替身。若修复过程实际演变为新增能力、范围调整或方案重构，THEN MUST 返回 Phase 2 正式建模。
+
+---
+
+#### Phase 5C：重构简化流
+
+**进入条件**：WHEN 任务目标是改善内部结构（命名、拆分、去重、解耦等），且**外部行为保持不变**；不新增需求、不修缺陷、不改接口契约。
+
+**必做动作**：
+0. **复述确认**：动手前，代理 MUST 用大白话复述「重构目标、明确不改变的行为、改动范围」，等用户确认后再继续
+1. **变更清单**：列出将改动的每个文件及原因，并声明「目前尚未改动」；等用户确认后再动手
+2. **建立行为基线**：改动前 MUST freshly run 现有测试并记录结果。IF 受影响范围缺少测试，THEN 先补特征测试（characterization tests，只固化现有行为，不修正现有行为），基线绿灯后才能改结构
+3. **小步重构**：按可独立验证的小步推进，每步后重跑测试；MUST NOT 把行为修改（含顺手修 bug、改文案、改接口）混入重构提交
+4. IF 重构过程中发现缺陷或需要改变行为，THEN 记入 `memory/issues.md`，MUST NOT 在本流程内修复；需要修复时另走 Phase 5B
+5. 由专注审查视角的子任务审查「行为是否真的不变」（仅审改动范围）；涉及公共接口、导出符号、配置、数据结构时重点核对调用方
+6. 按 `ref-08-verification-gate.md` Gate Function 确认测试通过（附 fresh 命令输出），并说明与基线的对比
+7. 走标准 git/PR 发布流程；提交信息和 PR 说明标明「纯重构，无行为变化」
+
+**产出物**：基线测试结果、（如有）特征测试、重构提交、`memory/issues.md`（如有追加）
+
+**退出条件**：重构前后同一批测试均通过，步骤 6 MUST 经 Gate Function 验证并附 fresh 命令输出；审查已完成。
+
+> 本简化流 MUST NOT 视为完整 Phase 5/6 的等价替身。IF 重构实际演变为改变行为、调整接口或重做方案，THEN MUST 返回 Phase 2 正式建模。大面积重构仍适用 `ref-08` 的 Self-Test 要求。
 
 ---
 

@@ -1,6 +1,6 @@
 ---
 name: ai-coding-workflow
-description: 当用户需要统一的 AI 编程工作流时使用，涵盖新项目、新功能、bug fix、规划、代码审查、QA、发布、存量项目接入，以及工具与依赖升级（检查并升级 spec-kit、gitleaks 等，升级后核对官方工作流变化并同步本技能）。代理将任务路由至 spec-kit 规格链路与 agent 原生能力承载的评审/QA/发布等阶段能力，并强制 Phase 顺序与完成前验证（ref-08，验证纪律内置于本技能，不依赖任何外部插件）。
+description: 当用户需要统一的 AI 编程工作流时使用，涵盖新项目、新功能、bug fix、行为不变的重构、规划、代码审查、QA、发布、存量项目接入，以及工具与依赖升级（检查并升级 spec-kit、gitleaks 等，升级后核对官方工作流变化并同步本技能）。代理将任务路由至 spec-kit 规格链路与 agent 原生能力承载的评审/QA/发布等阶段能力，并强制 Phase 顺序与完成前验证（ref-08，验证纪律内置于本技能，不依赖任何外部插件）。
 ---
 
 > 详细说明、命令参考、模板按场景拆分为以下文件：
@@ -21,13 +21,13 @@ description: 当用户需要统一的 AI 编程工作流时使用，涵盖新项
 
 **核心原则**：规格驱动 → 测试先行 → 最小改动 → 审查验证 → 持续复盘  
 **纪律层**：Phase 按文档顺序推进；任何完成宣称 **必须附 fresh 验证证据**（详见 `references/ref-08-verification-gate.md`）；该纪律内置于本技能，任何有能力的 agent 原生遵守，不依赖外部插件  
-**适用**：按 ai-coding-workflow 推进的 AI 辅助开发（新项目/新功能/bug fix/存量接入）；与具体 Agent / IDE 无关
+**适用**：按 ai-coding-workflow 推进的 AI 辅助开发（新项目/新功能/bug fix/行为不变重构/存量接入）；与具体 Agent / IDE 无关
 
-**何时使用**：当用户要你按统一研发流程处理开发任务时使用，典型包括：新项目、新功能、bug fix、存量项目接入、代码审查、QA、发布、工具升级、并行开发。
+**何时使用**：当用户要你按统一研发流程处理开发任务时使用，典型包括：新项目、新功能、bug fix、行为不变的重构、存量项目接入、代码审查、QA、发布、工具升级、并行开发。
 
 **不适用**：纯闲聊、单次信息查询、纯文案改写、纯翻译、仅做简短说明而不进入研发流程的场景。
 
-本技能中的“工作流”默认指**统一的 AI Coding Workflow**。`Phase 0~10` 与 `Phase 5B` 是唯一主线阶段定义；验证纪律（阶段顺序、Iron Law、Gate Function，详见 `ref-08`）作为本技能自带的横切规则始终生效，任何有能力的 agent 原生遵守，与是否安装某个外部插件无关；`spec-kit`、评审/QA/发布等阶段能力（由 agent 自身或专门子任务完成，不依赖特定外部工具）、`gitleaks`、`git worktree`、`AGENTS.md/CLAUDE.md/memory` 等都属于按阶段介入的工作流能力，MUST NOT 理解为彼此分离的并行流程。
+本技能中的“工作流”默认指**统一的 AI Coding Workflow**。`Phase 0~10`、`Phase 5B`、`Phase 5C` 是唯一主线阶段定义；验证纪律（阶段顺序、Iron Law、Gate Function，详见 `ref-08`）作为本技能自带的横切规则始终生效，任何有能力的 agent 原生遵守，与是否安装某个外部插件无关；`spec-kit`、评审/QA/发布等阶段能力（由 agent 自身或专门子任务完成，不依赖特定外部工具）、`gitleaks`、`git worktree`、`AGENTS.md/CLAUDE.md/memory` 等都属于按阶段介入的工作流能力，MUST NOT 理解为彼此分离的并行流程。
 
 详细阶段、工具映射与治理规则见下方章节和 `references/`。
 
@@ -92,6 +92,7 @@ Phase 3.5  原型验证（可选）
 Phase 4  任务拆解
 Phase 5  一致性分析 + TDD
 Phase 5B Bug Fix 简化流
+Phase 5C 重构简化流
 Phase 6  代码实施
 Phase 7  审查
 Phase 8  QA 验证
@@ -110,7 +111,7 @@ Phase 10 复盘
 | 新项目/方向未定/MVP 边界未定/架构重大影响 | → **场景 A** |
 | 新项目，但方向已被强约束锁定 | → **场景 A（Phase 1 简版）** |
 | 方向已定的新功能（多文件或新模块） | → **场景 B** |
-| 小变更（小功能或 bug fix） | → **场景 C** |
+| 小变更（小功能、bug fix 或行为不变的重构） | → **场景 C** |
 | 接入存量旧项目 | → **场景 D** |
 | 工具安装、配置、升级 | → **场景 E** |
 | 多功能并行开发 | → **场景 F** |
@@ -133,7 +134,7 @@ Phase 10 复盘
 默认先做结构化访谈式规划梳理问题空间，再做结构化产品方向评审，确认 MVP 边界。若新项目方向已被合同、上级决策、既有 PRD、客户需求等外部约束锁定，则可走 **Phase 1 简版**：跳过访谈式规划，直接做结构化产品方向评审，并在 `ceo-review.md` 中写明“方向已锁定的依据”与“本次不再讨论的范围”。将结论写入 `specs/<feature-id>/ceo-review.md`。
 
 **A2 需求规格**
-动手前 MUST 先大白话复述目标、问题与范围并获用户确认（`ref-03 § Phase 2` 第 0 步；bug fix 同理见 Phase 5B）。执行 spec-kit 规格链路：specify → clarify。先生成初稿 → **重复澄清** 直到规格无歧义 → 锁定 `spec.md`（需求质量 checklist 按官方顺序放在 plan 之后，见 A3）。
+动手前 MUST 先大白话复述目标、问题与范围并获用户确认（`ref-03 § Phase 2` 第 0 步；bug fix 同理见 Phase 5B；重构同理见 Phase 5C）。执行 spec-kit 规格链路：specify → clarify。先生成初稿 → **重复澄清** 直到规格无歧义 → 锁定 `spec.md`（需求质量 checklist 按官方顺序放在 plan 之后，见 A3）。
 IF 任何 UI 可见变更（非纯逻辑/API 变更），THEN 视为涉及前端交互需求。
 IF 涉及前端 UI/UX 且项目级 `DESIGN.md` 不存在，THEN 生成 `DESIGN.md`，遵循 Google Stitch DESIGN.md 基础格式；本工作流追加以下章节要求：`Responsive Behavior`/`Iteration Guide`。完成后 SHOULD 运行 `npx @google/design.md lint DESIGN.md` 验证格式。IF 存在，THEN 直接引用。为当前 feature 生成 `specs/<feature-id>/design-system-context.md`（MAY 降级为 `interaction-design.md` 中的 Design System Context 章节；若仅引用 ≤5 个 token，SHOULD 直接在 `interaction-design.md` 中列出 token 引用表）。
 涉及前端交互需求时，本阶段 MUST 产出 `interaction-design.md`，按设计基线分级 gate（L1/L2/L3）填写对应章节。若存在可视化设计稿，按以下标准操作流处理：
@@ -199,12 +200,24 @@ Phase 9：发布（按 Phase 9 发布链路执行）
 ```
 ⓪ 先用大白话复述缺陷现象、预期行为与修复范围，用户确认后再动手
 ① 先写失败/复现测试（固化问题，防止回归）
-② 定位并修复
+② 先用 ≤3 行写明根因及依据（写不出就继续排查，不靠猜），再修复；不得只压症状
 ③ 用专注审查视角的子任务完成代码审查（仅审改动范围）；agent 能力不可用时改为人工审查或 CI 校验
 ④ 按 ref-08 Gate Function 确认测试通过（附 fresh 命令输出）
 ⑤ 用专注功能验证的子任务完成 QA（feature branch 默认 diff-aware；需要冒烟测试或回归测试时显式说明测试范围）；agent 能力不可用时改为人工或 CI 验证
 ⑥ 走标准 git/PR 发布流程；agent 能力不可用时走宿主常规发布流程
 ⑦ 踩坑追加写入 memory/issues.md（同类问题第 3 次出现时升级为固定检查项，见 ref-09 § 14.7）
+```
+
+**C3 重构**：目标是改善内部结构且**外部行为不变**（不新增需求、不修缺陷、不改接口契约）时，走 **Phase 5C 简化流**。详细流程 → `references/ref-03-full-workflow.md § Phase 5C`
+
+```
+⓪ 先用大白话复述重构目标、明确不改变的行为与范围，用户确认后再继续
+① 列出要改的每个文件及原因（此时尚未改动），用户确认后再动手
+② 改前先跑现有测试作为基线；受影响范围缺测试时先补特征测试，基线绿灯才能改结构
+③ 小步重构，每步重跑测试；不混入行为修改，途中发现的缺陷记入 memory/issues.md，另走 C2
+④ 用专注审查视角的子任务审「行为是否真的不变」；agent 能力不可用时改为人工审查或 CI 校验
+⑤ 按 ref-08 Gate Function 确认测试通过（附 fresh 命令输出，并对比基线）
+⑥ 走标准 git/PR 发布流程，提交说明标明「纯重构，无行为变化」
 ```
 
 ---

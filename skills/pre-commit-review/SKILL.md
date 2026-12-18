@@ -9,7 +9,7 @@ description: >
   Review conclusions must be backed by verifiable evidence (acceptance package for client/business sign-off, requirement-to-evidence table); unverified items cannot pass.
   If the intent is ambiguous (e.g. 检查一下、看一下代码), ask the user to confirm:
   "是否需要按提交前审查流程，做修改总结 + 场景矩阵 + 代码审查？"
-  Before reviewing, determine whether the repository is public or internal, silently from conversation context, repo rules or the hosting platform, and ask only when it cannot be determined;
+  Before reviewing, determine whether the repository is public or internal, from conversation context, repo rules or the hosting platform, and ask only when it cannot be determined;
   a public repository must pass information-security and business-security compliance review (§3.15) before the review can pass.
   If review fails, state the reason clearly.
 metadata:
@@ -660,7 +660,7 @@ auth/frontend/backend/config/API/migration/bulk/public
 - 由主审子 agent 写入；交叉复核发现由主 agent 合并后补入，Self-Test 结论由主 agent 补入；「仓库可见性」记录（见前提一节）由主 agent 写入文档开头，子 agent 不写。
 - 结论为「有条件通过」时，审查文档的**开头**（可见性记录之后）须先写「⚠️ 未验证项」一段，再写其他内容。
 - 文档内容至少包含：执行方式（零上下文子 agent / 未隔离上下文）、修改文件列表与要点、场景矩阵、审查结论（通过/不通过及原因，发现带来源标注）、专项清单检查结果、Secret 扫描结果、**§3.13 兼容性声明（前端改动时：基线、风险面、兼容审查状态）**、**仓库可见性记录（仅首次或被覆盖时写，后续沿用不重写）**、**§3.15 公开合规结果（公开仓库时，逐项记通过 / 不通过 / 已确认接受 / 待确认）**、**多视角交叉复核结论（如执行过）**、**Self-Test 题目与结论（如执行过）**。
-- **验收包（面向甲方 / 业务验收）**：除审查文档外，须按 `references/acceptance-evidence.md` 产出验收包 `docs/review/<需求标识>-acceptance/`（README、evidence/、appendix/）。AI 能自动取证的（浏览器 / 模拟器截图录屏、接口调用记录、测试与构建日志）由子 agent 直接取并保存；取不到的写入「待开发者补证清单」。证据须绑定版本标识（按审查范围取，见 acceptance-evidence.md 第 1 节），脱敏后保存；验收包 README 首项为「⚠️ 未验证项」（有则置顶，无则写「无」），其后是「意图与要解决的问题」；签收栏留空由甲方填写。审查文档中引用验收包路径即可，不重复粘贴证据。调用方指定了输出路径（如 `specs/<feature-id>/review-findings.md`）时，验收包放在该文件所在目录下的 `acceptance/`，并在指定文档中引用。
+- **验收包（面向甲方 / 业务验收）**：除审查文档外，须按 `references/acceptance-evidence.md` 产出验收包 `docs/review/<需求标识>-acceptance/`（README、evidence/、appendix/）。AI 能自动取证的（浏览器 / 模拟器截图录屏、接口调用记录、测试与构建日志）由子 agent 直接取并保存；取不到的写入「待开发者补证清单」。证据须绑定版本标识（按审查范围取，见 acceptance-evidence.md 第 1 节），脱敏后保存；验收包 README 首项为「⚠️ 未验证项」（有则置顶，无则写「无」），其后是「意图与要解决的问题」；签收栏留空由甲方填写。审查文档中引用验收包路径即可，不重复粘贴证据。调用方指定了输出路径（如 `specs/<feature-id>/review-findings.md`）时，验收包放在该文件所在目录下的 `acceptance/`，并在指定文档中引用。**验收包目录默认不入库**：项目 `.gitignore` 缺少 `docs/review/*-acceptance/` 时，由主 agent 补加该行并告知开发者；只忽略验收包目录，不忽略审查文档与 `learnings.jsonl`，也不忽略 `specs/<feature-id>/acceptance/`。
 - 若由上层工作流调用并指定了输出路径（如 ai-coding-workflow Phase 7 的 `specs/<feature-id>/review-findings.md`），按调用方指定的路径写入，内容要求不变。
 - 若项目根目录下无 `docs/review/`，先创建该目录再写入；若已有 `docs/review/README.md`，在 README 中维护审查文档索引（每个需求/分支对应一条）。
 
